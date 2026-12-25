@@ -3,339 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BROOK CONSTRUÇÕES — Construção e Reforço</title>
+  <title>BROOK CONSTRUÇÕES</title>
   <style>
-    :root {
-      --bg-baby: #d2eaff;
-      --bg-baby-2: #edf6ff;
-      --card-bg: #ffffff;
-      --ink: #0f2537;
-      --muted: #49657d;
-      --border: #9ec8ec;
-      --primary: #145da0;
-      --primary-hover: #0d4172;
-      --green: #15803d;
-      --green-bg: #dcfce7;
-      --green-border: #22c55e;
-      --red: #b91c1c;
-      --red-bg: #fee2e2;
-      --red-border: #ef4444;
-      --blue: #0369a1;
-      --blue-bg: #e0f2fe;
-      --blue-border: #0ea5e9;
-      --orange: #c2410c;
-      --orange-bg: #ffedd5;
-      --orange-border: #f97316;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
-    body { background: linear-gradient(180deg, var(--bg-baby) 0%, var(--bg-baby-2) 100%); color: var(--ink); min-height: 100vh; padding: 18px; line-height: 1.45; }
-    .container { max-width: 1180px; margin: 0 auto; }
-    .sync-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-weight: 700; font-size: 0.9rem; border: 1.5px solid #9ec8ec; background: #e0f2fe; color: #0369a1; }
-    .sync-bar.ok { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
-    .sync-bar.err { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
-    .header, .card, .topo-resumo { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(15, 37, 55, 0.05); }
-    .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand-logo { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 900; font-size: 1.8rem; color: #000; text-transform: uppercase; }
-    .brand-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-    .kpi-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
-    .kpi-box { border-radius: 12px; padding: 14px 16px; border: 1.5px solid; }
-    .kpi-entrada { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
-    .kpi-saida { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
-    .kpi-previsto { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue); }
-    .kpi-label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; }
-    .kpi-val { font-size: 1.45rem; font-weight: 900; margin-top: 4px; }
-    h2 { font-size: 1.08rem; color: var(--primary); margin-bottom: 10px; }
-    .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
-    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 140px; }
-    .field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
-    input, select { background: #f8fbff; border: 1px solid var(--border); color: var(--ink); padding: 8px 10px; border-radius: 8px; font-size: 0.9rem; }
-    .btn { border: none; border-radius: 8px; padding: 8px 13px; font-weight: 700; font-size: 0.84rem; cursor: pointer; color: #fff; background: var(--primary); }
-    .btn:hover { background: var(--primary-hover); }
-    .btn-green { background: #16a34a; }
-    .btn-orange { background: #ea580c; }
-    .btn-del { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; padding: 5px 10px; font-size: 0.78rem; }
-    .item-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .list-row { background: #f6faff; border: 1px solid #c9e3f8; border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .total-bar { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--primary); }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; background: #fff; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid #dcecf9; text-align: left; }
-    th { background: #e7f3fe; color: var(--primary); font-size: 0.76rem; text-transform: uppercase; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
-    .b-ENTRADA { background: var(--green-bg); color: var(--green); }
-    .b-SAIDA { background: var(--red-bg); color: var(--red); }
-    .b-ARECEBER { background: var(--orange-bg); color: var(--orange); }
+    body { font-family: system-ui, sans-serif; background: #d2eaff; margin: 0; padding: 16px; color: #0f2537; }
+    .box { max-width: 980px; margin: 0 auto 12px; background: #fff; border: 1.5px solid #9ec8ec; border-radius: 12px; padding: 14px 18px; }
+    .bar { padding: 10px 14px; border-radius: 10px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ok { background: #dcfce7; color: #15803d; border: 1.5px solid #22c55e; }
+    .err { background: #fee2e2; color: #b91c1c; border: 1.5px solid #ef4444; }
+    button { background: #145da0; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div id="syncBar" class="sync-bar">
-      <span id="syncText">Conectando ao Supabase...</span>
-      <button type="button" class="btn" id="btnSyncNow">Sincronizar agora</button>
+  <div class="box bar err" id="bar">
+    <span id="msg">Aguardando chave válida do Supabase...</span>
+    <div>
+      <button type="button" onclick="trocarChave()">Trocar chave</button>
+      <button type="button" onclick="puxar()">Sincronizar</button>
     </div>
-
-    <header class="header">
-      <div>
-        <div class="brand-logo">BROOK CONSTRUÇÕES</div>
-        <div class="brand-sub">Construção e Reforço • Caixa, Equipe, Agenda, Orçamentos e Obras</div>
-      </div>
-      <div class="form-row" style="margin:0;">
-        <label for="mesReferencia" style="font-size:0.84rem;font-weight:700;">Mês:</label>
-        <input type="month" id="mesReferencia" />
-      </div>
-    </header>
-
-    <section class="topo-resumo">
-      <h2>Resumo do Mês — Entrada, Saída e Previsto a Receber</h2>
-      <div class="kpi-grid-3">
-        <div class="kpi-box kpi-entrada"><div class="kpi-label">Entrada do Mês</div><div class="kpi-val" id="resEntradaMes">R$ 0,00</div></div>
-        <div class="kpi-box kpi-saida"><div class="kpi-label">Saída do Mês</div><div class="kpi-val" id="resSaidaMes">R$ 0,00</div></div>
-        <div class="kpi-box kpi-previsto"><div class="kpi-label">Previsto a Receber</div><div class="kpi-val" id="resPrevistoMes">R$ 0,00</div></div>
-      </div>
-      <form class="form-row" id="formLancamentoTipo">
-        <div class="field" style="max-width:160px;">
-          <label for="lancTipo">Tipo</label>
-          <select id="lancTipo">
-            <option value="ENTRADA">ENTRADA</option>
-            <option value="SAIDA">SAÍDA</option>
-            <option value="ARECEBER">A RECEBER</option>
-          </select>
-        </div>
-        <div class="field"><label for="lancDesc">Descrição</label><input id="lancDesc" required placeholder="Ex.: Cliente / Material / Gasolina" /></div>
-        <div class="field" style="max-width:140px;"><label for="lancValor">Valor (R$)</label><input id="lancValor" type="number" step="0.01" min="0.01" required /></div>
-        <div class="field" style="max-width:150px;"><label for="lancData">Data</label><input id="lancData" type="date" required /></div>
-        <button type="submit" class="btn">Lançar</button>
-      </form>
-      <div class="item-list" id="listaLancamentos"></div>
-    </section>
-
-    <section class="card">
-      <h2>Somatório de Notas (Saída do Mês)</h2>
-      <form class="form-row" id="formNotaValor">
-        <div class="field" style="max-width:180px;"><label for="notaValor">Valor da Nota (R$)</label><input id="notaValor" type="number" step="0.01" min="0.01" required /></div>
-        <div class="field" style="max-width:160px;"><label for="notaData">Data</label><input id="notaData" type="date" required /></div>
-        <button type="submit" class="btn btn-orange">Lançar Nota</button>
-      </form>
-      <div class="total-bar"><span>Somatório das Notas no Mês:</span><span id="totalNotasMes">R$ 0,00</span></div>
-    </section>
-
-    <section class="card">
-      <h2>Colaboradores & Salários Mensais</h2>
-      <form class="form-row" id="formColaborador">
-        <div class="field"><label for="colabNome">Nome</label><input id="colabNome" required /></div>
-        <div class="field" style="max-width:165px;"><label for="colabSalario">Salário (R$)</label><input id="colabSalario" type="number" step="0.01" min="0" required /></div>
-        <button type="submit" class="btn">Salvar</button>
-      </form>
-      <div class="item-list" id="listaColaboradores"></div>
-      <div class="total-bar"><span>Total Salários:</span><span id="totalSalariosColab">R$ 0,00</span></div>
-    </section>
-
-    <section class="card">
-      <h2>Orçamento por Cliente</h2>
-      <div class="form-row">
-        <div class="field"><label for="cliOrcNome">Nome do Cliente</label><input id="cliOrcNome" /></div>
-        <div class="field" style="max-width:210px;"><label for="cliOrcTelefone">Telefone</label><input id="cliOrcTelefone" placeholder="(61) 99999-9999" /></div>
-        <div class="field" style="max-width:170px;"><label for="maoDeObraValor">Mão de Obra (R$)</label><input id="maoDeObraValor" type="number" step="0.01" min="0" value="0" /></div>
-      </div>
-      <table>
-        <thead><tr><th>Descrição</th><th style="width:100px;">Qtd</th><th style="width:130px;">Unit.</th><th style="width:120px;">Subtotal</th></tr></thead>
-        <tbody id="linhasOrcamento"></tbody>
-      </table>
-      <div class="form-row" style="margin-top:10px;">
-        <button type="button" class="btn" id="btnAddLinha">+ Linha</button>
-        <button type="button" class="btn btn-green" id="btnSalvarOrc">Salvar Orçamento</button>
-        <div style="margin-left:auto;font-weight:900;color:var(--primary);">Total: <span id="totalOrcCliente">R$ 0,00</span></div>
-      </div>
-      <div class="item-list" id="listaOrcamentos"></div>
-    </section>
-
-    <section class="card">
-      <h2>Agenda de Clientes</h2>
-      <form class="form-row" id="formAgenda">
-        <div class="field"><label for="agCliente">Cliente</label><input id="agCliente" required /></div>
-        <div class="field" style="max-width:170px;"><label for="agTelefone">Telefone</label><input id="agTelefone" /></div>
-        <div class="field" style="max-width:150px;"><label for="agData">Data</label><input id="agData" type="date" required /></div>
-        <div class="field"><label for="agAssunto">Assunto</label><input id="agAssunto" /></div>
-        <button type="submit" class="btn btn-green">Agendar</button>
-      </form>
-      <div class="item-list" id="listaAgenda"></div>
-    </section>
-
-    <section class="card">
-      <h2>Obras e Clientes</h2>
-      <form class="form-row" id="formObraCliente">
-        <div class="field"><label for="ocNome">Cliente</label><input id="ocNome" required /></div>
-        <div class="field" style="max-width:170px;"><label for="ocFone">Telefone</label><input id="ocFone" /></div>
-        <div class="field" style="max-width:145px;"><label for="ocValorObra">Valor Obra</label><input id="ocValorObra" type="number" step="0.01" min="0" required /></div>
-        <div class="field" style="max-width:145px;"><label for="ocValorRecebido">Recebido</label><input id="ocValorRecebido" type="number" step="0.01" min="0" value="0" required /></div>
-        <button type="submit" class="btn">Salvar Obra</button>
-      </form>
-      <div class="item-list" id="listaObras"></div>
-    </section>
   </div>
-
+  <div class="box">
+    <h2 style="margin:0 0 6px;">BROOK CONSTRUÇÕES</h2>
+    <div id="resumo">Carregando...</div>
+  </div>
   <script>
     const SB_URL = "https://axwmbibdyugajbgwppsf.supabase.co";
-    const SB_KEY = "sb_publishable_ahXphScApytUuoMWCygF7g_LUHl23Tb";
-    const STORAGE_KEY = "brook_construcoes_full_v1";
+    const KEY_STORE = "brook_sb_key_v2";
+    const DATA_STORE = "brook_construcoes_full_v1";
     const ROW_ID = "brook_main";
 
-    const fmt = v => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    const hoje = () => new Date().toISOString().slice(0, 10);
-
-    let state = { lancamentos: [], notas: [], colabs: [], orcamentos: [], agenda: [], obras: [], updatedAt: 0 };
-    let linhasOrc = [{ desc: "", qtd: 1, unit: 0 }, { desc: "", qtd: 1, unit: 0 }, { desc: "", qtd: 1, unit: 0 }, { desc: "", qtd: 1, unit: 0 }];
-
-    function setBar(mode, msg) {
-      const bar = document.getElementById("syncBar");
-      bar.className = "sync-bar " + mode;
-      document.getElementById("syncText").textContent = msg;
+    function getKey() {
+      return (localStorage.getItem(KEY_STORE) || "sb_publishable_ahXphScApytUuoMWCygF7g_LUHl23Tb").trim();
     }
-
-    function loadLocal() {
-      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch {}
+    function trocarChave() {
+      const k = prompt("Cole a chave anon (eyJ...) ou publishable do Supabase:");
+      if (k && k.trim()) { localStorage.setItem(KEY_STORE, k.trim()); puxar(); }
     }
-
-    function saveLocal() {
-      state.updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function setStatus(ok, text) {
+      const b = document.getElementById("bar");
+      b.className = "box bar " + (ok ? "ok" : "err");
+      document.getElementById("msg").textContent = text;
     }
-
-    async function pullCloud() {
+    async function puxar() {
+      const key = getKey();
       try {
-        const res = await fetch(`${SB_URL}/rest/v1/brook_dados?id=eq.${ROW_ID}&select=payload,updated_at`, {
-          headers: { apikey: SB_KEY }, cache: "no-store"
+        const r = await fetch(`${SB_URL}/rest/v1/brook_dados?id=eq.${ROW_ID}&select=payload,updated_at`, {
+          headers: { apikey: key, Authorization: `Bearer ${key}` },
+          cache: "no-store"
         });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = await res.json();
-        if (rows[0]?.payload && (rows[0].payload.updatedAt || 0) >= (state.updatedAt || 0)) {
-          state = Object.assign(state, rows[0].payload);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
-        setBar("ok", "Sincronizado na nuvem (PC + Celular)");
+        if (!r.ok) throw new Error("HTTP " + r.status + " (use a chave anon eyJ... na aba Legacy do Supabase)");
+        const rows = await r.json();
+        const payload = rows[0]?.payload || {};
+        localStorage.setItem(DATA_STORE, JSON.stringify(payload));
+        setStatus(true, "Conectado ao Supabase");
+        document.getElementById("resumo").textContent =
+          "Lançamentos: " + (payload.lancamentos?.length || 0) +
+          " | Obras: " + (payload.obras?.length || 0);
       } catch (e) {
-        setBar("err", "Falha na nuvem (salvo local): " + e.message);
-      }
-      render();
-    }
-
-    async function pushCloud() {
-      saveLocal();
-      render();
-      try {
-        const res = await fetch(`${SB_URL}/rest/v1/brook_dados?on_conflict=id`, {
-          method: "POST",
-          headers: { apikey: SB_KEY, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
-          body: JSON.stringify({ id: ROW_ID, payload: state, updated_at: new Date().toISOString() })
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        setBar("ok", "Salvo e sincronizado (PC + Celular)");
-      } catch (e) {
-        setBar("err", "Salvo local (erro ao enviar): " + e.message);
+        setStatus(false, "Falha na nuvem: " + e.message);
+        const local = JSON.parse(localStorage.getItem(DATA_STORE) || "{}");
+        document.getElementById("resumo").textContent =
+          "Modo local — Lançamentos: " + (local.lancamentos?.length || 0);
       }
     }
-
-    function renderLinhasOrc() {
-      const tb = document.getElementById("linhasOrcamento");
-      let somaMat = 0;
-      tb.innerHTML = linhasOrc.map((l, i) => {
-        const sub = (Number(l.qtd) || 0) * (Number(l.unit) || 0);
-        somaMat += sub;
-        return `<tr>
-          <td><input value="${l.desc}" oninput="linhasOrc[${i}].desc=this.value" placeholder="Material/serviço" /></td>
-          <td><input type="number" step="0.01" value="${l.qtd}" oninput="linhasOrc[${i}].qtd=Number(this.value)||0;renderLinhasOrc()" /></td>
-          <td><input type="number" step="0.01" value="${l.unit}" oninput="linhasOrc[${i}].unit=Number(this.value)||0;renderLinhasOrc()" /></td>
-          <td>${fmt(sub)}</td>
-        </tr>`;
-      }).join("");
-      const mo = Number(document.getElementById("maoDeObraValor").value) || 0;
-      document.getElementById("totalOrcCliente").textContent = fmt(somaMat + mo);
-    }
-
-    function render() {
-      const mes = document.getElementById("mesReferencia").value;
-      const lancMes = state.lancamentos.filter(x => !mes || (x.data || "").startsWith(mes));
-      const notasMes = state.notas.filter(x => !mes || (x.data || "").startsWith(mes));
-      const totalNotas = notasMes.reduce((s, n) => s + (Number(n.valor) || 0), 0);
-      const totalSal = state.colabs.reduce((s, c) => s + (Number(c.salario) || 0), 0);
-
-      const entrada = lancMes.filter(x => x.tipo === "ENTRADA").reduce((s, x) => s + x.valor, 0);
-      const saida = lancMes.filter(x => x.tipo === "SAIDA").reduce((s, x) => s + x.valor, 0) + totalNotas + totalSal;
-      const recCaixa = lancMes.filter(x => x.tipo === "ARECEBER").reduce((s, x) => s + x.valor, 0);
-      const recObras = state.obras.reduce((s, o) => s + Math.max(0, (o.valor || 0) - (o.pago || 0)), 0);
-
-      document.getElementById("resEntradaMes").textContent = fmt(entrada);
-      document.getElementById("resSaidaMes").textContent = fmt(saida);
-      document.getElementById("resPrevistoMes").textContent = fmt(recCaixa + recObras);
-      document.getElementById("totalNotasMes").textContent = fmt(totalNotas);
-      document.getElementById("totalSalariosColab").textContent = fmt(totalSal);
-
-      document.getElementById("listaLancamentos").innerHTML = lancMes.map((x, i) => `
-        <div class="list-row">
-          <div><span class="badge b-${x.tipo}">${x.tipo}</span> <strong>${x.desc}</strong> <small>(${x.data})</small></div>
-          <div style="display:flex;gap:8px;align-items:center;"><strong>${fmt(x.valor)}</strong><button class="btn btn-del" onclick="delItem('lancamentos',${i})">Excluir</button></div>
-        </div>`).join("");
-
-      document.getElementById("listaColaboradores").innerHTML = state.colabs.map((c, i) => `
-        <div class="list-row"><span><strong>${c.nome}</strong> — ${fmt(c.salario)}</span><button class="btn btn-del" onclick="delItem('colabs',${i})">Excluir</button></div>`).join("");
-
-      document.getElementById("listaOrcamentos").innerHTML = state.orcamentos.map((o, i) => `
-        <div class="list-row"><span><strong>${o.cliente}</strong> (${o.fone || ""}) — Total: <strong>${fmt(o.total)}</strong></span><button class="btn btn-del" onclick="delItem('orcamentos',${i})">Excluir</button></div>`).join("");
-
-      document.getElementById("listaAgenda").innerHTML = state.agenda.map((a, i) => `
-        <div class="list-row"><span><strong>${a.cliente}</strong> • ${a.data} • ${a.assunto || ""}</span><button class="btn btn-del" onclick="delItem('agenda',${i})">Excluir</button></div>`).join("");
-
-      document.getElementById("listaObras").innerHTML = state.obras.map((o, i) => `
-        <div class="list-row"><span><strong>${o.cliente}</strong> • Obra: ${fmt(o.valor)} • Pago: ${fmt(o.pago)} • <strong>Pendente: ${fmt(Math.max(0,(o.valor||0)-(o.pago||0)))}</strong></span><button class="btn btn-del" onclick="delItem('obras',${i})">Excluir</button></div>`).join("");
-
-      renderLinhasOrc();
-    }
-
-    window.delItem = (arr, i) => { state[arr].splice(i, 1); pushCloud(); };
-
-    document.getElementById("formLancamentoTipo").addEventListener("submit", e => {
-      e.preventDefault();
-      state.lancamentos.unshift({ tipo: lancTipo.value, desc: lancDesc.value.trim(), valor: Number(lancValor.value) || 0, data: lancData.value || hoje() });
-      e.target.reset(); lancData.value = hoje(); pushCloud();
-    });
-    document.getElementById("formNotaValor").addEventListener("submit", e => {
-      e.preventDefault();
-      state.notas.unshift({ desc: "Nota sem registro", valor: Number(notaValor.value) || 0, data: notaData.value || hoje() });
-      e.target.reset(); notaData.value = hoje(); pushCloud();
-    });
-    document.getElementById("formColaborador").addEventListener("submit", e => {
-      e.preventDefault();
-      state.colabs.unshift({ nome: colabNome.value.trim(), salario: Number(colabSalario.value) || 0 });
-      e.target.reset(); pushCloud();
-    });
-    document.getElementById("btnAddLinha").addEventListener("click", () => { linhasOrc.push({ desc: "", qtd: 1, unit: 0 }); renderLinhasOrc(); });
-    document.getElementById("maoDeObraValor").addEventListener("input", renderLinhasOrc);
-    document.getElementById("btnSalvarOrc").addEventListener("click", () => {
-      const somaMat = linhasOrc.reduce((s, l) => s + (Number(l.qtd) || 0) * (Number(l.unit) || 0), 0);
-      const mo = Number(document.getElementById("maoDeObraValor").value) || 0;
-      state.orcamentos.unshift({ cliente: cliOrcNome.value.trim() || "Cliente", fone: cliOrcTelefone.value.trim(), total: somaMat + mo });
-      pushCloud();
-    });
-    document.getElementById("formAgenda").addEventListener("submit", e => {
-      e.preventDefault();
-      state.agenda.unshift({ cliente: agCliente.value.trim(), fone: agTelefone.value.trim(), data: agData.value, assunto: agAssunto.value.trim() });
-      e.target.reset(); pushCloud();
-    });
-    document.getElementById("formObraCliente").addEventListener("submit", e => {
-      e.preventDefault();
-      state.obras.unshift({ cliente: ocNome.value.trim(), fone: ocFone.value.trim(), valor: Number(ocValorObra.value) || 0, pago: Number(ocValorRecebido.value) || 0 });
-      e.target.reset(); pushCloud();
-    });
-
-    mesReferencia.value = hoje().slice(0, 7);
-    lancData.value = hoje();
-    notaData.value = hoje();
-    mesReferencia.addEventListener("change", render);
-    btnSyncNow.addEventListener("click", pullCloud);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) pullCloud(); });
-
-    loadLocal();
-    render();
-    pullCloud();
+    puxar();
   </script>
 </body>
 </html>
