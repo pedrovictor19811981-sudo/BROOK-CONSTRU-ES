@@ -175,8 +175,7 @@
 
   <script>
     const SB_URL = "https://axwmbibdyugajbgwppsf.supabase.co";
-    // Cole a chave anon public do seu projeto Supabase abaixo se ainda não estiver preenchida:
-    const SB_KEY = localStorage.getItem("brook_sb_anon_key") || "";
+    const SB_KEY = "sb_publishable_ahXphScApytUuoMWCygF7g_LUHl23Tb";
     const STORAGE_KEY = "brook_construcoes_full_v1";
     const ROW_ID = "brook_main";
 
@@ -201,21 +200,10 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function getKey() {
-      let k = localStorage.getItem("brook_sb_anon_key") || SB_KEY;
-      if (!k) {
-        k = prompt("Cole a chave anon public do Supabase (só uma vez neste aparelho):") || "";
-        if (k.trim()) localStorage.setItem("brook_sb_anon_key", k.trim());
-      }
-      return k.trim();
-    }
-
     async function pullCloud() {
-      const key = getKey();
-      if (!key) { setBar("err", "Modo local: cole a chave anon do Supabase para sincronizar."); render(); return; }
       try {
         const res = await fetch(`${SB_URL}/rest/v1/brook_dados?id=eq.${ROW_ID}&select=payload,updated_at`, {
-          headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store"
+          headers: { apikey: SB_KEY }, cache: "no-store"
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const rows = await res.json();
@@ -233,12 +221,10 @@
     async function pushCloud() {
       saveLocal();
       render();
-      const key = getKey();
-      if (!key) return;
       try {
         const res = await fetch(`${SB_URL}/rest/v1/brook_dados?on_conflict=id`, {
           method: "POST",
-          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+          headers: { apikey: SB_KEY, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
           body: JSON.stringify({ id: ROW_ID, payload: state, updated_at: new Date().toISOString() })
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
